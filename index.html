@@ -37,7 +37,21 @@ a{color:#1B1A18}a:hover{color:#A4582C}
 .mv-logo{filter:grayscale(1);opacity:.75;transition:filter .4s,opacity .4s}
 .mv-logo:hover{filter:none;opacity:1}
 .mv-nav a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (prefers-reduced-motion: reduce){.mv-strip{animation:none}}
+.mv-w{display:inline-block;cursor:default;transition:color .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.mv-w:hover{color:#A4582C;transform:translateY(-4px)}
+.mv-svc-name{display:inline-block;transition:color .4s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.mv-svc-n{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.mv-svc{transition:border-color .4s}
+.mv-svc:hover{border-top-color:#E9B48F !important}
+.mv-svc:hover .mv-svc-name{color:#E9B48F !important;transform:translateX(10px)}
+.mv-svc:hover .mv-svc-n{transform:translateX(4px)}
+.mv-svc-p{opacity:.7;transition:opacity .4s}
+.mv-svc:hover .mv-svc-p,.mv-svc:focus-within .mv-svc-p{opacity:1}
+a.mv-chip{color:#F7F4EF;transition:background .3s,color .3s,border-color .3s}
+a.mv-chip:hover,a.mv-chip:focus-visible{background:#E9B48F;border-color:#E9B48F;color:#1B1A18}
+.mv-chip-a{display:inline-block;transition:transform .3s}
+a.mv-chip:hover .mv-chip-a{transform:translateX(3px)}
+@media (prefers-reduced-motion: reduce){.mv-strip{animation:none}.mv-w{transition:color .3s}.mv-w:hover,.mv-svc:hover .mv-svc-name,.mv-svc:hover .mv-svc-n,a.mv-chip:hover .mv-chip-a{transform:none}}
 .mv-dd{position:relative}.mv-ddm{display:none;position:absolute;top:100%;left:-18px;padding-top:12px;z-index:60}.mv-dd:hover .mv-ddm,.mv-dd:focus-within .mv-ddm{display:block}.mv-ddm a{display:block;padding:10px 18px;white-space:nowrap}.mv-ddm a:hover{background:#EFEAE2;text-decoration:none !important}
 </style>
 <style>
@@ -93,7 +107,7 @@ a[href^="mailto"]{overflow-wrap:anywhere}
 </section>
 
 <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 32px 64px; align-items: end; padding: 72px 40px 120px; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
-<h1 style="margin: 0; font-size: clamp(48px, 7vw, 104px); line-height: 0.98; font-weight: 500; letter-spacing: -0.035em">Art, Science<br>and Design</h1>
+<h1 style="margin: 0; font-size: clamp(48px, 7vw, 104px); line-height: 0.98; font-weight: 500; letter-spacing: -0.035em"><span class="mv-w">Art,</span> <span class="mv-w">Science</span><br><span class="mv-w">and</span> <span class="mv-w">Design</span></h1>
 <div style="display: flex; flex-direction: column; gap: 20px; max-width: 520px">
 <p style="margin: 0; font-size: 22px; line-height: 1.4">Madhushree Kamak is a Bengaluru-based curator, creative producer and experience designer making museums, exhibitions and festivals where art, science and design meet.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
@@ -108,9 +122,16 @@ a[href^="mailto"]{overflow-wrap:anywhere}
 <h2 id="svc" style="margin: 0; max-width: 1000px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.2; font-weight: 400; letter-spacing: -0.015em">I work with museums, science centres, festivals and foundations to turn research into experiences people can walk into, play with and talk about.</h2>
 <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); column-gap: 96px">
 <sc-for list="{{services}}" as="s" hint-placeholder-count="5">
-<li style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">{{s.n}}</span>
-<span style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">{{s.name}}</span>
+<li class="mv-svc" style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
+<span class="mv-svc-n" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">{{s.n}}</span>
+<span style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<span class="mv-svc-name" style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">{{s.name}}</span>
+<span class="mv-svc-p" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{s.projects}}" as="p" hint-placeholder-count="3">
+<a href="{{p.href}}" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">{{p.t}} <span aria-hidden="true" class="mv-chip-a">→</span></a>
+</sc-for>
+</span>
+</span>
 </li>
 </sc-for>
 </ul>
@@ -429,7 +450,7 @@ a[href^="mailto"]{overflow-wrap:anywhere}
 </section>
 
 <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 32px 64px; align-items: end; padding: 72px 40px 120px; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
-<h1 style="margin: 0; font-size: clamp(48px, 7vw, 104px); line-height: 0.98; font-weight: 500; letter-spacing: -0.035em">Art, Science<br>and Design</h1>
+<h1 style="margin: 0; font-size: clamp(48px, 7vw, 104px); line-height: 0.98; font-weight: 500; letter-spacing: -0.035em"><span class="mv-w">Art,</span> <span class="mv-w">Science</span><br><span class="mv-w">and</span> <span class="mv-w">Design</span></h1>
 <div style="display: flex; flex-direction: column; gap: 20px; max-width: 520px">
 <p style="margin: 0; font-size: 22px; line-height: 1.4">Madhushree Kamak is a Bengaluru-based curator, creative producer and experience designer making museums, exhibitions and festivals where art, science and design meet.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
@@ -444,29 +465,63 @@ a[href^="mailto"]{overflow-wrap:anywhere}
 <h2 id="svc" style="margin: 0; max-width: 1000px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.2; font-weight: 400; letter-spacing: -0.015em">I work with museums, science centres, festivals and foundations to turn research into experiences people can walk into, play with and talk about.</h2>
 <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); column-gap: 96px">
 
-<li style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">01</span>
-<span style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">Exhibition Curation</span>
+<li class="mv-svc" style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
+<span class="mv-svc-n" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">01</span>
+<span style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<span class="mv-svc-name" style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">Exhibition Curation</span>
+<span class="mv-svc-p" style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="carbon.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">CARBON <span aria-hidden="true" class="mv-chip-a">→</span></a>
+<a href="psyche.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">PSYCHE <span aria-hidden="true" class="mv-chip-a">→</span></a>
+<a href="green-canopy.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">Beneath the Green Canopy <span aria-hidden="true" class="mv-chip-a">→</span></a>
+</span>
+</span>
 </li>
 
-<li style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">02</span>
-<span style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">Experience &amp; XR Design</span>
+<li class="mv-svc" style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
+<span class="mv-svc-n" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">02</span>
+<span style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<span class="mv-svc-name" style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">Experience &amp; XR Design</span>
+<span class="mv-svc-p" style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="microbial-realm.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">Microbial Realm <span aria-hidden="true" class="mv-chip-a">→</span></a>
+<a href="good-to-go.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">Good To Go <span aria-hidden="true" class="mv-chip-a">→</span></a>
+<a href="submerge.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">SUBMERGE <span aria-hidden="true" class="mv-chip-a">→</span></a>
+</span>
+</span>
 </li>
 
-<li style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">03</span>
-<span style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">Museum Consulting</span>
+<li class="mv-svc" style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
+<span class="mv-svc-n" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">03</span>
+<span style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<span class="mv-svc-name" style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">Museum Consulting</span>
+<span class="mv-svc-p" style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="mist.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">MIST <span aria-hidden="true" class="mv-chip-a">→</span></a>
+<a href="green-canopy.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">Rani Abbakka Museum <span aria-hidden="true" class="mv-chip-a">→</span></a>
+</span>
+</span>
 </li>
 
-<li style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">04</span>
-<span style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">Public Programmes</span>
+<li class="mv-svc" style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
+<span class="mv-svc-n" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">04</span>
+<span style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<span class="mv-svc-name" style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">Public Programmes</span>
+<span class="mv-svc-p" style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="manotsava.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">Manotsava <span aria-hidden="true" class="mv-chip-a">→</span></a>
+<a href="good-to-go.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">Good To Go <span aria-hidden="true" class="mv-chip-a">→</span></a>
+<a href="programmes.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">SGB Programmes <span aria-hidden="true" class="mv-chip-a">→</span></a>
+</span>
+</span>
 </li>
 
-<li style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">05</span>
-<span style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">Research &amp; Evaluation</span>
+<li class="mv-svc" style="display: flex; align-items: baseline; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(247,244,239,0.35)">
+<span class="mv-svc-n" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #E9B48F">05</span>
+<span style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<span class="mv-svc-name" style="font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; color: #F7F4EF">Research &amp; Evaluation</span>
+<span class="mv-svc-p" style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="hacking-the-museum.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">Hacking the Museum <span aria-hidden="true" class="mv-chip-a">→</span></a>
+<a href="chasing-rice.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">Chasing Rice <span aria-hidden="true" class="mv-chip-a">→</span></a>
+<a href="breaik.html" class="mv-chip" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 1px solid rgba(247,244,239,0.4); border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; text-decoration: none">BreAIk <span aria-hidden="true" class="mv-chip-a">→</span></a>
+</span>
+</span>
 </li>
 
 </ul>
@@ -486,8 +541,8 @@ a[href^="mailto"]{overflow-wrap:anywhere}
 <span style="position: absolute; top: 14px; left: 14px; padding: 5px 12px; border-radius: 999px; background: #F7F4EF; color: #A4582C; font-size: 12px; font-weight: 600; letter-spacing: 0.02em">Ongoing</span>
 </span>
 <span style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 24px; font-weight: 500; letter-spacing: -0.01em">MIST</span>
-<span style="font-size: 15px; color: #5F5A52">Museum · Bengaluru · 2026</span>
+<span style="font-size: 24px; font-weight: 500; letter-spacing: -0.01em">Museum of Innovation, Start-Ups and Technology</span>
+<span style="font-size: 15px; color: #5F5A52">MIST · Museum · Bengaluru · 2026</span>
 </span>
 </a>
 
@@ -606,14 +661,14 @@ class Component extends DCLogic {
     return {
       strip: base.concat(base),
       services: [
-        { n: '01', name: 'Exhibition Curation' },
-        { n: '02', name: 'Experience & XR Design' },
-        { n: '03', name: 'Museum Consulting' },
-        { n: '04', name: 'Public Programmes' },
-        { n: '05', name: 'Research & Evaluation' }
+        { n: '01', name: 'Exhibition Curation', projects: [{ t: 'CARBON', href: 'carbon.html' }, { t: 'PSYCHE', href: 'psyche.html' }, { t: 'Beneath the Green Canopy', href: 'green-canopy.html' }] },
+        { n: '02', name: 'Experience & XR Design', projects: [{ t: 'Microbial Realm', href: 'microbial-realm.html' }, { t: 'Good To Go', href: 'good-to-go.html' }, { t: 'SUBMERGE', href: 'submerge.html' }] },
+        { n: '03', name: 'Museum Consulting', projects: [{ t: 'MIST', href: 'mist.html' }, { t: 'Rani Abbakka Museum', href: 'green-canopy.html' }] },
+        { n: '04', name: 'Public Programmes', projects: [{ t: 'Manotsava', href: 'manotsava.html' }, { t: 'Good To Go', href: 'good-to-go.html' }, { t: 'SGB Programmes', href: 'programmes.html' }] },
+        { n: '05', name: 'Research & Evaluation', projects: [{ t: 'Hacking the Museum', href: 'hacking-the-museum.html' }, { t: 'Chasing Rice', href: 'chasing-rice.html' }, { t: 'BreAIk', href: 'breaik.html' }] }
       ],
       recent: [
-        { src: B.mist, title: 'MIST', meta: 'Museum · Bengaluru · 2026', badge: 'Ongoing', alt: 'Architectural render of the MIST museum', href: 'mist.html' },
+        { src: B.mist, title: 'Museum of Innovation, Start-Ups and Technology', meta: 'MIST · Museum · Bengaluru · 2026', badge: 'Ongoing', alt: 'Architectural render of the MIST museum', href: 'mist.html' },
         { src: B.manoCrowd, title: 'Manotsava', meta: 'Festival · National Mental Health Festival · 2024–26', badge: 'Ongoing', alt: 'Crowds among the stalls at Manotsava', href: 'manotsava.html' },
         { src: B.rice, title: 'Chasing Rice', meta: 'Residency · TOKAS, Tokyo · 2026', badge: 'Residency', alt: 'Rice varieties at the TOKAS Open Studio', href: 'chasing-rice.html' }
       ]
